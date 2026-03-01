@@ -1,0 +1,46 @@
+$base_vars : (
+  color-primary : #78509B,
+  color-secondary :#525EA4,
+  color-default : #FFFFFF,
+  color-light : #D4D2E3,
+  color-border : #E7E7E7,
+  color-text : #68696B,
+  darkbg-color-link : #FFFFFF,
+  color-link:#78509B,
+  font-family-heading : unquote("'Montserrat', sans-serif"),
+  font-family-base : unquote("'Verdana', sans-serif")
+);
+
+@if variable-exists(user_base_vars) {
+  $base_vars : map-merge($base_vars,$user_base_vars);
+}
+
+$default_vars: (
+
+  // TYPOGRAPHY VARIABLES
+  font-size-text:16px,
+  font-line-height-text : 1.4,
+
+  // HEADING
+  font-size-heading-h1 : 36px,
+  font-size-heading-h2 : 32px,
+  font-size-heading-h3 : 28px,
+  font-size-heading-h4 : 24px,
+  font-size-heading-h5 : 20px,
+  font-size-heading-h6 : 18px,
+
+  // SITE NAME
+  font-family-site-name : map-get($base_vars, 'font-family-heading'),
+  font-size-site-name : 38px,
+  font-weight-site-name : bold,
+
+  font-family-site-caption : map-get($base_vars, 'font-family-heading'),
+  font-size-site-caption : 12px,
+  font-weight-site-caption : bold,
+  font-letter-spacing-site-caption : 14px
+
+);
+
+@if variable-exists(user_default_vars) {
+  $default_vars : map-merge($default_vars,$user_default_vars);
+}

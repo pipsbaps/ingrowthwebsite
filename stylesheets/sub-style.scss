@@ -1,0 +1,221 @@
+/* #EXCLUDEOUTPUTSTARTS */
+@import "_base-variable";
+/* #EXCLUDEOUTPUTENDS */
+
+@mixin respond-to($media){
+	@if $media == smalldevice{
+		@media all and(min-width: 768px){ @content;}
+	}
+	@else if $media == mediumdevice{
+		@media all and (min-width: 992px){@content}
+	}
+	@else if $media == largedevice {
+    	@media only screen and (min-width: 1200px) { @content; }
+  }
+}
+
+/* Add your custom CSS code here */
+.zpheader-style-01 {
+    box-shadow: none;
+    border-block-end: 1px solid map-get($base_vars, 'color-border');
+    .theme-header-animate{
+        box-shadow: none;
+        border-block-end: 1px solid map-get($base_vars, 'color-border');
+    }
+    &.theme-header-fixed{
+        border-block-end: none;
+        &.theme-header-animate{
+            .theme-header{
+	            box-shadow: none;
+    	        border-block-end: 1px solid map-get($base_vars, 'color-border');
+            }
+        }
+    }
+}
+.theme-header-topbar{
+  .theme-topbar-contact-info{
+    ul{
+      .theme-topbar-info{
+        .theme-topbar-info-icon{
+          svg{
+            width: calc(#{map-get($default_vars, 'font-size-contact-info')} + 4px);
+            height: calc(#{map-get($default_vars, 'font-size-contact-info')} + 4px);
+          }
+        }
+      }
+    }
+  }
+}
+.theme-responsive-menu-area.zpcontainer{
+  .theme-responsive-menu{
+    .theme-topbar-contact-info{
+      ul{
+        &:first-child{
+          li{
+            a{
+              svg{
+                width: calc(#{map-get($default_vars, 'font-size-contact-info')} + 4px);
+                height: calc(#{map-get($default_vars, 'font-size-contact-info')} + 4px);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+/* Hide mini cart icon globally */
+.theme-mini-cart {
+  display: none !important;
+}
+
+.zscustom-section-bizxpert {
+    &-01{
+        .zs-bx-hero-heading{
+            @media (max-width: 991px){
+                font-size: 32px;
+            }
+        }
+    }
+    &-02{
+        &.zpsection{
+            &[data-element-id]{
+                border-start-start-radius: 100px;
+                border-start-end-radius: 100px;
+            }
+        }
+        .zs-bx-mt-0{
+            margin-block-start: 0px;
+        }
+        .zs-bx-mt-10{
+            margin-block-start: 10px;
+        }
+        .zs-bx-achievements-container{
+            @media (max-width: 991px){
+                width: 50%;
+            }
+        }
+        .zs-bx-achievements{
+            &[data-element-id]{
+                &.zpelem-box{
+                    padding: 20px;
+                    border-radius: 30px;
+                    box-shadow: 0px -10px 5px rgba(0, 0, 0, 0.1);
+                }
+            }
+        }
+        &.zplight-section-bg{
+            .zs-bx-achievements{
+                &[data-element-id]{
+                    &.zpelem-box{
+                        &.zs-bx-achievements-box1{
+                            background: linear-gradient(180deg, #cbd3fa 0%, map-get($base_vars, 'color-light') 90%);
+                        }
+                        &.zs-bx-achievements-box1{
+                            background: linear-gradient(180deg, #e9f2e4 0%, map-get($base_vars, 'color-light') 90%);
+                        }
+                        &.zs-bx-achievements-box2{
+                            background: linear-gradient(180deg, #e8f4fa 0%, map-get($base_vars, 'color-light') 90%);
+                        }
+                        &.zs-bx-achievements-box3{
+                            background: linear-gradient(180deg, #f5ded8 0%, map-get($base_vars, 'color-light') 90%);
+                        }
+                        &.zs-bx-achievements-box4{
+                            background: linear-gradient(180deg, #efefef 0%, map-get($base_vars, 'color-light') 90%);
+                        }
+                    }
+                }
+            }
+        }
+        &.zpdefault-section-bg {
+            .zs-bx-achievements{
+                &[data-element-id]{
+                    &.zpelem-box{
+                        &.zs-bx-achievements-box1{
+                            background: linear-gradient(180deg, #cbd3fa 0%, map-get($base_vars, 'color-default') 90%);
+                        }
+                        &.zs-bx-achievements-box1{
+                            background: linear-gradient(180deg, #e9f2e4 0%, map-get($base_vars, 'color-default') 90%);
+                        }
+                        &.zs-bx-achievements-box2{
+                            background: linear-gradient(180deg, #e8f4fa 0%, map-get($base_vars, 'color-default') 90%);
+                        }
+                        &.zs-bx-achievements-box3{
+                            background: linear-gradient(180deg, #f5ded8 0%, map-get($base_vars, 'color-default') 90%);
+                        }
+                        &.zs-bx-achievements-box4{
+                            background: linear-gradient(180deg, #efefef 0%, map-get($base_vars, 'color-default') 90%);
+                        }
+                    }
+                }
+            }
+        }
+        .zs-bx-ourclients-container{
+            @media (max-width: 991px){
+                width: 50%;
+            }
+        }
+    }
+    &-03{
+        .zs-bx-mt-0{
+            margin-block-start : 0px;
+        }
+        .zs-bx-mt-10{
+            margin-block-start : 10px;
+        }
+        .zs-bx-services-box{
+            padding: 20px;
+        }
+    }
+    &-04{
+        .zs-bx-mt-n200{
+            margin-block-start: -150px;
+            @include respond-to(mediumdevice){
+                margin-block-start: -200px;
+            }
+        }
+        .zs-bx-about-box-container{
+            border: 1px solid map-get($base_vars, 'color-border');
+            .zs-bx-about-box{
+                padding-block-start: 20px;
+                padding-block-end: 40px;
+                padding-inline-start: 20px;
+                padding-inline-end: 20px;
+            }
+        }
+    }
+    &-05{
+        .zs-bx-ourservices-box{
+            padding-block-start: 20px;
+            padding-block-end: 40px;
+            padding-inline-start: 40px;
+            padding-inline-end: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
+            &[data-element-id]{
+                &.zpelem-box{
+                    border-radius: 20px;
+                }
+            }
+        }
+    }
+    &-06{
+        .zs-bx-mt-n200{
+            margin-block-start: -150px;
+            @include respond-to(mediumdevice){
+                margin-block-start: -200px;
+            }
+        }
+        .zs-bx-contact-box{
+            padding-block-start: 20px;
+            padding-block-end: 40px;
+            padding-inline-start: 40px;
+            padding-inline-end: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
+            &[data-element-id]{
+                &.zpelem-box{
+                    border-radius: 20px;
+                }
+            }
+        }
+    }
+}
